@@ -1,0 +1,11 @@
+
+#Skript pro vytvoreni prehledu souboru ve slozce
+$datum = Get-Date -Format "dd.MM.yyyy HH:mm"
+$soubory = Get-ChildItem -File
+$pocet = $soubory.Count
+$celkovaVelikost = 0
+
+Write-Output "=== REPORT O OBSAHU SLOZKY ($datum) ==="
+Write-Output "Celkovy pocet souboru: $pocet"
+Write-Output "-------------------------------"
+
