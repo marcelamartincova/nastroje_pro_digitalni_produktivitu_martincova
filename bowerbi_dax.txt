@@ -1,0 +1,19 @@
+// Metriky v DAX pro Power BI (nad tabulkou data_prodeje)
+
+Celkove trzby = 
+SUMX(
+    data_prodeje, 
+    data_prodeje[Prodano_celkem] * data_prodeje[Cena_kusova]
+)
+
+Celkovy pocet prodanych kusu = 
+SUM(data_prodeje[Prodano_celkem])
+
+Trzby pouze za NTB = 
+CALCULATE(
+    [Celkove trzby],
+    data_prodeje[Polozka] = "NTB"
+)
+
+Prumerna cena za kus = 
+AVERAGE(data_prodeje[Cena_kusova])
